@@ -26,10 +26,24 @@ export default function Products() {
       <h1>Products Admin</h1>
 
       {products.map((product) => (
-        <div key={product.id}>
-          <h3>{product.title}</h3>
-          <p>{product.handle}</p>
-          
+        <div
+          key={product.id}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '10px',
+            marginBottom: '10px',
+          }}
+        >
+          <input
+            type="checkbox"
+            value={product.id}
+          />
+
+          <div>
+            <h3>{product.title}</h3>
+            <p>{product.handle}</p>
+          </div>
         </div>
       ))}
     </div>
