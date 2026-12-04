@@ -1,4 +1,5 @@
 import {useLoaderData} from 'react-router';
+import { useState } from 'react';
 
 export async function loader({context}) {
   const {storefront} = context;
@@ -19,11 +20,14 @@ export async function loader({context}) {
 }
 
 export default function Products() {
+  const [selectedProducts, setSetelectedProducts]=useState([])
   const products = useLoaderData();
 
   return (
     <div>
       <h1>Products Admin</h1>
+      <p>Valda produkter: {selectedProducts.length}
+      </p>
 
       {products.map((product) => (
         <div
@@ -38,6 +42,15 @@ export default function Products() {
           <input
             type="checkbox"
             value={product.id}
+            checked={selectedProducts.includes(product.id)}
+            onChange={(e)=>{
+              if(e.target.checked){
+                setSetelectedProducts([...selectedProducts, product.id])
+              }else {
+                setSetelectedProducts(selectedProducts.filter((id)=>id!==product.id))
+              }
+              
+            }}
           />
 
           <div>
