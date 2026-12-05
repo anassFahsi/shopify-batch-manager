@@ -19,13 +19,37 @@ export async function loader({context}) {
   return response.products.nodes;
 }
 
+
 export default function Products() {
-  const [selectedProducts, setSetelectedProducts]=useState([])
+  const [selectedProducts, setSetelectedProducts]=useState([]);
+  const [percentage, setPercentage]=useState(10);
   const products = useLoaderData();
+
+  function handleBatchUpdate() {
+  console.log('Valda produkter:', selectedProducts);
+  console.log('Prisändring:', percentage);
+}
 
   return (
     <div>
       <h1>Products Admin</h1>
+
+      <div style={{marginBottom: '20px'}}>
+        <label>
+          Prisändring (%):
+          <input
+            type="number"
+            value={percentage}
+            onChange={(e) =>
+              setPercentage(Number(e.target.value))
+            }
+          />
+        </label>
+
+        <button onClick={handleBatchUpdate}>
+          Uppdatera priser
+        </button>
+      </div>
       <p>Valda produkter: {selectedProducts.length}
       </p>
 
