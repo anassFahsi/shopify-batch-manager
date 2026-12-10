@@ -1,4 +1,4 @@
-import {Form,useLoaderData} from 'react-router';
+import {Form,useLoaderData, useActionData} from 'react-router';
 import { useState } from 'react';
 
 
@@ -41,19 +41,15 @@ export async function action ({context, request}){
     formData.get('percentage'),
   );
   if (selectedProducts.length === 0) {
-    console.log('Välj minst en produkt');
-    return null;
+    return  {error:'Välj minst en produkt'};
   }
 
   if (percentage === 0) {
-    console.log('Prisändringen kan inte vara 0%');
-  return null;
+    return {error: 'Prisändringen kan inte vara 0%'};
  }
   
  if (percentage < -100) {
-  return {
-    error: 'Prisändringen kan inte vara mindre än -100%',
-  };
+  return {error:'Prisändringen kan inte vara mindre än -100%'};
 }
 
   
@@ -95,6 +91,8 @@ const selected = data.data.products.nodes.filter(
     selectedProducts.includes(product.id)
 );
 
+const logEntries = [];
+
 for (const product of selected) {
   for (const variant of product.variants.nodes) {
 
@@ -105,6 +103,10 @@ for (const product of selected) {
       currentPrice *
       (1 + percentage / 100)
     ).toFixed(2);
+
+    logEntries.push(
+      `${product.title}: ${currentPrice} -> ${newPrice}`
+    );
 
     const mutation = `
       mutation {
@@ -127,7 +129,9 @@ for (const product of selected) {
         }
       }
       `;
-
+  const details = logEntries.join('\n');
+    
+ 
   
   await fetch(`https://${context.env.PUBLIC_STORE_DOMAIN}/admin/api/2026-10/graphql.json`,
     {
@@ -142,14 +146,70 @@ for (const product of selected) {
       }),
     },
   );
+   const logMutation = `
+    mutation {
+      metaobjectCreate(
+        metaobject: {
+          type: "price_update_log"
+          fields: [
+            {
+              key: "timestamp"
+              value: "${new Date().toISOString()}"
+            }
+            {
+              key: "percentage"
+              value: "${percentage}"
+            }
+            {
+              key: "product_count"
+              value: "${selected.length}"
+            }
+            {
+              key: "datails"
+              value: ${JSON.stringify(details)}
+            }
+          ]
+        }
+      ) {
+        metaobject {
+          id
+        }
+        userErrors {
+          field
+          message
+        }
+      }
+    }
+    `;
+ const logResponse=   await fetch(`https://${context.env.PUBLIC_STORE_DOMAIN}/admin/api/2026-10/graphql.json`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Shopify-Access-Token':
+          context.env.SHOPIFY_ADMIN_API_TOKEN,
+      },
+      body: JSON.stringify({
+        query: logMutation,
+      }),
+    },
+  );
 
+  const logData=await logResponse.json();
+  console.log(JSON.stringify(logData, null, 2))
   }
-}
-return null;
+};
+
+  
+
+
+
+return {success:true};
 }
  
 
 export default function Products() {
+  const actionData=useActionData();
   const [selectedProducts, setSetelectedProducts]=useState([]);
   const [percentage, setPercentage]=useState(10);
   const products = useLoaderData();
@@ -171,7 +231,25 @@ export default function Products() {
         </label>
         <p> Positivt värde höjer priset.</p>
         <p> Negativt värde sänker priset.</p> 
-        
+         
+         {actionData?.error && (
+            <p
+              style={{
+                color: 'red',
+                fontWeight: 'bold',
+                marginBottom: '10px',
+              }}
+            >
+              {actionData.error}
+            </p>
+          )}
+
+          {actionData?.success && (
+            <p style={{color: 'green'}}>
+              ✅ Priserna uppdaterades
+            </p>
+          )}
+
         <Form method='post'>
           <input 
             type='hidden'
@@ -185,7 +263,7 @@ export default function Products() {
           </input>
           <button 
              type='submit'
-             disabled={selectedProducts.length === 0 ||percentage === 0}>
+            >
                Uppdatera priser
           </button>
         </Form>
