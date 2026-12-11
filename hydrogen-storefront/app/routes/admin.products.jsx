@@ -200,10 +200,6 @@ for (const product of selected) {
   }
 };
 
-  
-
-
-
 return {success:true};
 }
  
