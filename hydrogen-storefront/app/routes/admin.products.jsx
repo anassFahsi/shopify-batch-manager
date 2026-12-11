@@ -210,95 +210,118 @@ export default function Products() {
   const [percentage, setPercentage]=useState(10);
   const products = useLoaderData();
  
-  return (
-    <div>
-      <h1>Products Admin</h1>
+return (
+  <div className="admin-page">
+    <h1 className="admin-title">
+      Products Admin
+    </h1>
 
-      <div style={{marginBottom: '20px'}}>
-        <label>
-          Prisändring (%):
-          <input
-            type="number"
-            value={percentage}
-            onChange={(e) =>
-              setPercentage(Number(e.target.value))
-            }
-          />
-        </label>
-        <p> Positivt värde höjer priset.</p>
-        <p> Negativt värde sänker priset.</p> 
-         
-         {actionData?.error && (
-            <p
-              style={{
-                color: 'red',
-                fontWeight: 'bold',
-                marginBottom: '10px',
-              }}
-            >
-              {actionData.error}
-            </p>
-          )}
+    <div className="admin-controls">
+      <label className="admin-label">
+        Prisändring (%):
+        <input
+          className="admin-input"
+          type="number"
+          value={percentage}
+          onChange={(e) =>
+            setPercentage(Number(e.target.value))
+          }
+        />
+      </label>
 
-          {actionData?.success && (
-            <p style={{color: 'green'}}>
-              ✅ Priserna uppdaterades
-            </p>
-          )}
-
-        <Form method='post'>
-          <input 
-            type='hidden'
-            name='percentage'
-            value={percentage}>
-          </input>
-          <input 
-            type='hidden'
-            name='selectedProducts'
-            value={JSON.stringify(selectedProducts)}>
-          </input>
-          <button 
-             type='submit'
-            >
-               Uppdatera priser
-          </button>
-        </Form>
-        
-      </div>
-      <p>Valda produkter: {selectedProducts.length}
+      <p className="admin-help">
+        Positivt värde höjer priset.
       </p>
 
+      <p className="admin-help">
+        Negativt värde sänker priset.
+      </p>
+
+      {actionData?.error && (
+        <p className="message error">
+          {actionData.error}
+        </p>
+      )}
+
+      {actionData?.success && (
+        <p className="message success">
+          ✅ Priserna uppdaterades
+        </p>
+      )}
+
+      <Form method="post">
+        <input
+          type="hidden"
+          name="percentage"
+          value={percentage}
+        />
+
+        <input
+          type="hidden"
+          name="selectedProducts"
+          value={JSON.stringify(
+            selectedProducts,
+          )}
+        />
+
+        <button
+          className="update-button"
+          type="submit"
+        >
+          Uppdatera priser
+        </button>
+      </Form>
+    </div>
+
+    <p className="selected-count">
+      Valda produkter:
+      {selectedProducts.length}
+    </p>
+
+    <div className="products-grid">
       {products.map((product) => (
         <div
           key={product.id}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '10px',
-            marginBottom: '10px',
-          }}
+          className="product-wrapper"
         >
           <input
             type="checkbox"
-            value={product.id}
-            checked={selectedProducts.includes(product.id)}
-            onChange={(e)=>{
-              if(e.target.checked){
-                setSetelectedProducts([...selectedProducts, product.id])
-              }else {
-                setSetelectedProducts(selectedProducts.filter((id)=>id!==product.id))
+            checked={selectedProducts.includes(
+              product.id,
+            )}
+            onChange={(e) => {
+              if (e.target.checked) {
+                setSetelectedProducts([
+                  ...selectedProducts,
+                  product.id,
+                ]);
+              } else {
+                setSetelectedProducts(
+                  selectedProducts.filter(
+                    (id) =>
+                      id !== product.id,
+                  ),
+                );
               }
-              
             }}
           />
 
-          <div>
+          <div className="product-card">
             <h3>{product.title}</h3>
-            <p>{product.handle}</p>
-            <p>Pris: {product.variants.nodes[0]?.price.amount}</p>
+
+            <p>
+              {product.handle}
+            </p>
+
+            <p className="product-price">
+              Pris:
+              {product.variants.nodes[0]
+                ?.price.amount}
+            </p>
           </div>
         </div>
       ))}
     </div>
-  );
+  </div>
+ );
 }

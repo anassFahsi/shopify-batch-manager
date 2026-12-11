@@ -37,36 +37,32 @@ export default function Logs() {
 
   const logs = useLoaderData();
 
-  return (
-    <div>
-      <h1>Price Update Logs</h1>
+return (
+  <div className="admin-page">
+    <h1 className="admin-title">
+      Price Update Logs
+    </h1>
 
+    <div className="logs-container">
       {logs.map((log) => (
-
         <div
           key={log.id}
-          style={{
-            border: '1px solid #ccc',
-            padding: '1rem',
-            marginBottom: '1rem',
-          }}
+          className="log-card"
         >
-
           {log.fields.map((field) => (
-
-            <p key={field.key}>
+            <p
+              key={field.key}
+              className="log-field"
+            >
               <strong>
                 {field.key}
               </strong>
               : {field.value}
             </p>
-
           ))}
-
         </div>
-
       ))}
-
     </div>
-  );
+  </div>
+ );
 }
