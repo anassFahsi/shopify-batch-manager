@@ -1,4 +1,4 @@
-import {Analytics, getShopAnalytics, useNonce} from '@shopify/hydrogen';
+import {Analytics, getShopAnalytics, useAnalytics, useNonce} from '@shopify/hydrogen';
 import {
   Outlet,
   useRouteError,
@@ -14,6 +14,7 @@ import {FOOTER_QUERY, HEADER_QUERY} from '~/lib/fragments';
 import resetStyles from '~/styles/reset.css?url';
 import appStyles from '~/styles/app.css?url';
 import {PageLayout} from './components/PageLayout';
+import { useEffect } from 'react';
 
 /**
  * This is important to avoid re-fetching root queries on sub-navigations
@@ -73,10 +74,13 @@ export async function loader(args) {
   return {
     ...deferredData,
     ...criticalData,
+    gtmId: env.PUBLIC_GTM_ID,
     publicStoreDomain: env.PUBLIC_STORE_DOMAIN,
     shop: getShopAnalytics({
       storefront,
       publicStorefrontId: env.PUBLIC_STOREFRONT_ID,
+      
+
     }),
     consent: {
       checkoutDomain: env.PUBLIC_CHECKOUT_DOMAIN,
@@ -144,7 +148,8 @@ function loadDeferredData({context}) {
  */
 export function Layout({children}) {
   const nonce = useNonce();
-
+  const data = useRouteLoaderData('root');
+  
   return (
     <html lang="en">
       <head>
@@ -152,10 +157,43 @@ export function Layout({children}) {
         <meta name="viewport" content="width=device-width,initial-scale=1" />
         <link rel="stylesheet" href={resetStyles}></link>
         <link rel="stylesheet" href={appStyles}></link>
+       
         <Meta />
         <Links />
+         {data?.gtmId && (
+          <script
+            nonce={nonce}
+            dangerouslySetInnerHTML={{
+              __html: `
+                (function(w,d,s,l,i){w[l]=w[l]||[];
+                w[l].push({'gtm.start':
+                new Date().getTime(),event:'gtm.js'});
+                var f=d.getElementsByTagName(s)[0],
+                j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+                j.async=true;
+                j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+                f.parentNode.insertBefore(j,f);
+                })(window,document,'script','dataLayer','${data.gtmId}');
+              `,
+            }}
+          />
+        )}
       </head>
       <body>
+        {data?.gtmId && (
+          <noscript>
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${data.gtmId}`}
+              height="0"
+              width="0"
+              style={{
+                display: 'none',
+                visibility: 'hidden',
+              }}
+              title="gtm"
+            />
+          </noscript>
+        )}
         {children}
         <ScrollRestoration nonce={nonce} />
         <Scripts nonce={nonce} />
@@ -164,8 +202,49 @@ export function Layout({children}) {
   );
 }
 
+function GTMAnalytics() {
+  const {subscribe} = useAnalytics();
+
+  useEffect(() => {
+    const unsubscribePageViewed =
+      subscribe(
+        'page_viewed',
+        (data) => {
+          window.dataLayer =
+            window.dataLayer || [];
+
+          window.dataLayer.push({
+            event: 'page_view',
+            page_location: data.url,
+          });
+        },
+      );
+
+    const unsubscribeAddToCart =
+      subscribe(
+        'product_added_to_cart',
+        (data) => {
+          window.dataLayer =
+            window.dataLayer || [];
+
+          window.dataLayer.push({
+            event: 'add_to_cart',
+            ecommerce: data,
+          });
+        },
+      );
+
+    return () => {
+      unsubscribePageViewed?.();
+      unsubscribeAddToCart?.();
+    };
+  }, [subscribe]);
+
+  return null;
+}
+
+
 export default function App() {
-  /** @type {RootLoader} */
   const data = useRouteLoaderData('root');
 
   if (!data) {
@@ -178,13 +257,14 @@ export default function App() {
       shop={data.shop}
       consent={data.consent}
     >
+      <GTMAnalytics />
+
       <PageLayout {...data}>
         <Outlet />
       </PageLayout>
     </Analytics.Provider>
   );
 }
-
 export function ErrorBoundary() {
   const error = useRouteError();
   let errorMessage = 'Unknown error';

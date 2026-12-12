@@ -22,6 +22,20 @@ export default async function handleRequest(
       checkoutDomain: context.env.PUBLIC_CHECKOUT_DOMAIN,
       storeDomain: context.env.PUBLIC_STORE_DOMAIN,
     },
+     scriptSrc: [
+    "'self'",
+    "https://www.googletagmanager.com"
+    ],
+    frameSrc:[
+      "'self'",
+      'https://googletagmanager.com'
+    ],
+   connectSrc: [
+    "'self'",
+    "https://www.google-analytics.com",
+    "https://*.google-analytics.com", "https://*.analytics.google.com"
+  ],
+
   });
 
   const body = await renderToReadableStream(
