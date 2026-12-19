@@ -130,6 +130,7 @@ export async function action({request}) {
   let updatedProducts = 0;
   let updatedVariants = 0;
   const errors = [];
+  const logEntries = [];
 
   for (const product of products) {
     const variants = product.variants.nodes.map((variant) => {
@@ -197,13 +198,97 @@ export async function action({request}) {
     }
 
     updatedProducts++;
-    updatedVariants +=
-      mutationResult.productVariants?.length || 0;
+    updatedVariants += mutationResult.productVariants?.length || 0;
+
+    for (const variant of product.variants.nodes) {
+        const updatedVariant = mutationResult.productVariants?.find(
+            (item) => item.id === variant.id,
+        );
+
+        if (!updatedVariant) {
+            continue;
+        }
+
+        logEntries.push({
+            product: product.title,
+            variantId: variant.id,
+            oldPrice: variant.price,
+            newPrice: updatedVariant.price,
+            status: 'success',
+        });
+    }
   }
+  const logDetails = JSON.stringify({
+  updates: logEntries,
+  errors,
+});
+
+const logMutation = `#graphql
+  mutation CreatePriceUpdateLog(
+    $metaobject: MetaobjectCreateInput!
+  ) {
+    metaobjectCreate(metaobject: $metaobject) {
+      metaobject {
+        id
+      }
+      userErrors {
+        field
+        message
+      }
+    }
+  }
+`;
+
+let logSaved = false;
+
+try {
+  const logResponse = await admin.graphql(logMutation, {
+    variables: {
+      metaobject: {
+        type: 'price_update_log',
+        fields: [
+          {
+            key: 'timestamp',
+            value: new Date().toISOString(),
+          },
+          {
+            key: 'percentage',
+            value: String(percentage),
+          },
+          {
+            key: 'product_count',
+            value: String(updatedProducts),
+          },
+          {
+            key: 'datails',
+            value: logDetails,
+          },
+        ],
+      },
+    },
+  });
+
+  const logResult = await logResponse.json();
+
+  const createdLog = logResult.data?.metaobjectCreate;
+
+  if (
+    !logResponse.ok ||
+    logResult.errors?.length ||
+    createdLog?.userErrors?.length ||
+    !createdLog?.metaobject?.id
+  ) {
+    console.error('Loggningen misslyckades:', logResult);
+  } else {
+    logSaved = true;
+  }
+} catch (error) {
+  console.error('Kunde inte spara loggen:', error);
+}
 
   return {
     success:
-      `${updatedProducts} produkter och ${updatedVariants} varianter uppdaterades`,
+      `${updatedProducts} produkter och ${updatedVariants} varianter uppdaterades`, logSaved,
     errors,
   };
 }
@@ -295,6 +380,7 @@ export default function Products() {
             Uppdatera priser
         </button>
        </Form>
+       
        {actionData?.error && (
         <p style={{color: 'red'}}>
             {actionData.error}
@@ -304,6 +390,18 @@ export default function Products() {
         {actionData?.success && (
         <p style={{color: 'green'}}>
             {actionData.success}
+        </p>
+        )}
+
+        {actionData?.success && actionData.logSaved && (
+        <p className="message success">
+            Ändringarna har sparats i logghistoriken.
+        </p>
+        )}
+
+        {actionData?.success && !actionData.logSaved && (
+        <p className="message error">
+            Prisuppdateringen genomfördes, men loggningen misslyckades.
         </p>
         )}
 
