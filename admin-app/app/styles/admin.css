@@ -1,0 +1,49 @@
+.admin-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.products-grid,
+.logs-container {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.product-card,
+.log-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.log-details {
+  background: #f8fafc;
+  padding: 1rem;
+  border-radius: 8px;
+  white-space: pre-wrap;
+}
+
+.logs-pagination {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+.pagination-button {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  background-color: #2563eb;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.pagination-button:hover {
+  background-color: #1d4ed8;
+  color: white;
+}
