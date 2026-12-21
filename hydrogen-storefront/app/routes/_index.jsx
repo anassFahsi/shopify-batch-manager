@@ -8,7 +8,14 @@ import {MockShopNotice} from '~/components/MockShopNotice';
  * @type {Route.MetaFunction}
  */
 export const meta = () => {
-  return [{title: 'Hydrogen | Home'}];
+  return [
+    {title: 'Anass Snowboard Shop | Snowboards & Utrustning'},
+    {
+      name: 'description',
+      content:
+        'Upptäck snowboards och tillbehör hos Anass Snowboard Shop.',
+    },
+  ];
 };
 
 /**
@@ -61,12 +68,39 @@ function loadDeferredData({context}) {
   };
 }
 
+function HeroSection() {
+  return (
+    <section className="hero">
+      <div className="hero-content">
+        <span className="hero-label">
+          ANASS SNOWBOARD SHOP
+        </span>
+
+        <h1>Redo för nästa äventyr?</h1>
+
+        <p className="hero-description">
+          Upptäck vårt sortiment av snowboards och
+          tillbehör för vinterns bästa åk.
+        </p>
+
+        <Link
+          to="/collections"
+          className="hero-button"
+        >
+          Utforska våra produkter
+        </Link>
+      </div>
+    </section>
+  );
+}
+
 export default function Homepage() {
   /** @type {LoaderReturnData} */
   const data = useLoaderData();
   return (
     <div className="home">
       {data.isShopLinked ? null : <MockShopNotice />}
+      <HeroSection />
       <FeaturedCollection collection={data.featuredCollection} />
       <RecommendedProducts products={data.recommendedProducts} />
     </div>
@@ -95,7 +129,7 @@ function FeaturedCollection({collection}) {
           />
         </div>
       )}
-      <h1>{collection.title}</h1>
+      <h2>{collection.title}</h2>
     </Link>
   );
 }
@@ -111,7 +145,7 @@ function RecommendedProducts({products}) {
       className="recommended-products"
       aria-labelledby="recommended-products"
     >
-      <h2 id="recommended-products">Recommended Products</h2>
+      <h2 id="recommended-products">Utvalda produkter</h2>
       <Suspense fallback={<div>Loading...</div>}>
         <Await resolve={products}>
           {(response) => (
