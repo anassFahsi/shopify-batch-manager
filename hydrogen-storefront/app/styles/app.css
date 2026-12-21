@@ -864,3 +864,133 @@ button.reset:hover:not(:has(> *)) {
     transition: none;
   }
 }
+
+/* HEADER */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.25rem 5%;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* LOGOTYP */
+
+.store-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: #0f172a;
+  font-size: 1.3rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.store-logo-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #dbeafe;
+  color: #2563eb;
+  font-size: 1.5rem;
+}
+
+.store-logo:hover {
+  color: #2563eb;
+}
+
+/* DESKTOP NAVIGATION */
+
+.header-menu-desktop {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.header-menu-item {
+  text-decoration: none;
+  color: #334155;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.5rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.header-menu-item:hover {
+  color: #2563eb;
+}
+
+.header-menu-item.active {
+  color: #2563eb;
+  border-bottom-color: #2563eb;
+}
+
+/* KUNDKONTO, SÖK OCH VARUKORG */
+
+.header-ctas {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.header-ctas a,
+.header-ctas button {
+  text-decoration: none;
+  color: #0f172a;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.header-ctas a:hover,
+.header-ctas button:hover {
+  color: #2563eb;
+}
+
+.header a:focus-visible,
+.header button:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+/* MOBIL */
+
+@media (max-width: 900px) {
+  .header {
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .header-menu-desktop {
+    display: none;
+  }
+
+  .header-ctas {
+    gap: 0.75rem;
+  }
+
+  .store-logo {
+    font-size: 1rem;
+    white-space: normal;
+  }
+
+  .store-logo-icon {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-ctas {
+    gap: 0.5rem;
+  }
+
+  .store-logo strong {
+    font-size: 0.85rem;
+  }
+}

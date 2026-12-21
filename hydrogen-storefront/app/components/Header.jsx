@@ -10,7 +10,13 @@ export function Header({header, isLoggedIn, cart, publicStoreDomain}) {
   const {shop, menu} = header;
   return (
     <header className="header">
-      <NavLink prefetch="intent" to="/" style={activeLinkStyle} end>
+      <NavLink
+        prefetch="intent"
+        to="/"
+        className="store-logo"
+        end
+       >
+        <span className="store-logo-icon">❄</span>
         <strong>{shop.name}</strong>
       </NavLink>
       <HeaderMenu
@@ -66,12 +72,15 @@ export function HeaderMenu({
             : item.url;
         return (
           <NavLink
-            className="header-menu-item"
+            className={({isActive}) =>
+              isActive
+                ? 'header-menu-item active'
+                : 'header-menu-item'
+            }
             end
             key={item.id}
             onClick={close}
             prefetch="intent"
-            style={activeLinkStyle}
             to={url}
           >
             {item.title}
@@ -90,9 +99,9 @@ function HeaderCtas({isLoggedIn, cart}) {
     <nav className="header-ctas" role="navigation">
       <HeaderMenuMobileToggle />
       <NavLink prefetch="intent" to="/account" style={activeLinkStyle}>
-        <Suspense fallback="Sign in">
-          <Await resolve={isLoggedIn} errorElement="Sign in">
-            {(isLoggedIn) => (isLoggedIn ? 'Account' : 'Sign in')}
+        <Suspense fallback="Logga in">
+          <Await resolve={isLoggedIn} errorElement="Logga in">
+            {(isLoggedIn) => (isLoggedIn ? 'Mitt konto' : 'Logga in')}
           </Await>
         </Suspense>
       </NavLink>
@@ -117,8 +126,8 @@ function HeaderMenuMobileToggle() {
 function SearchToggle() {
   const {open} = useAside();
   return (
-    <button className="reset" onClick={() => open('search')}>
-      Search
+    <button type="button"className="reset" onClick={() => open('search')}>
+      Sök
     </button>
   );
 }
@@ -144,7 +153,7 @@ function CartBadge({count}) {
         });
       }}
     >
-      Cart <span aria-label={`(items: ${count})`}>{count}</span>
+      Varukorg <span aria-label={`(Antal varor: ${count})`}>{count}</span>
     </a>
   );
 }
