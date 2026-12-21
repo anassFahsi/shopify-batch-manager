@@ -14,27 +14,47 @@ import {useVariantUrl} from '~/lib/variants';
 export function ProductItem({product, loading}) {
   const variantUrl = useVariantUrl(product.handle);
   const image = product.featuredImage;
+  const price = product.priceRange.minVariantPrice;
+
   return (
-    <Link
-      className="product-item"
-      key={product.id}
-      prefetch="intent"
-      to={variantUrl}
-    >
-      {image && (
-        <Image
-          alt={image.altText || product.title}
-          aspectRatio="1/1"
-          data={image}
-          loading={loading}
-          sizes="(min-width: 45em) 400px, 100vw"
-        />
-      )}
-      <h4>{product.title}</h4>
-      <small>
-        <Money data={product.priceRange.minVariantPrice} />
-      </small>
-    </Link>
+    <article className="product-card">
+      <Link
+        className="product-item"
+        prefetch="intent"
+        to={variantUrl}
+      >
+        <div className="product-image-container">
+          {image ? (
+            <Image
+              alt={image.altText || product.title}
+              aspectRatio="1/1"
+              data={image}
+              loading={loading}
+              sizes="(min-width: 900px) 25vw, (min-width: 600px) 50vw, 100vw"
+              className="product-image"
+            />
+          ) : (
+            <div className="product-placeholder">
+              Ingen produktbild
+            </div>
+          )}
+        </div>
+
+        <div className="product-info">
+          <h3 className="product-title">
+            {product.title}
+          </h3>
+
+          <div className="product-price">
+            <Money data={price} />
+          </div>
+
+          <span className="product-button">
+            Visa produkt
+          </span>
+        </div>
+      </Link>
+    </article>
   );
 }
 

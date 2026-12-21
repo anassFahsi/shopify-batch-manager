@@ -724,3 +724,143 @@ button.reset:hover:not(:has(> *)) {
     text-align: center;
   }
 }
+
+/* PRODUKTGRID */
+
+.recommended-products {
+  max-width: 1300px;
+  margin: 4rem auto;
+  padding: 0 2rem;
+}
+
+.recommended-products h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: #0f172a;
+}
+
+.recommended-products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+/* PRODUKTKORT */
+
+.product-card {
+  overflow: hidden;
+  background: white;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+.product-item {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: #0f172a;
+  text-decoration: none;
+}
+
+.product-image-container {
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #f1f5f9;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.05);
+}
+
+.product-placeholder {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: #64748b;
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.5rem;
+}
+
+.product-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 1rem;
+}
+
+.product-price {
+  color: #2563eb;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-top: auto;
+  margin-bottom: 1.25rem;
+}
+
+.product-button {
+  display: block;
+  padding: 0.85rem 1rem;
+  background: #0f172a;
+  color: white;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.product-card:hover .product-button {
+  background: #2563eb;
+}
+
+.product-item:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+/* RESPONSIV DESIGN */
+
+@media (max-width: 1000px) {
+  .recommended-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .recommended-products {
+    padding: 0 1rem;
+  }
+
+  .recommended-products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-info {
+    padding: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card,
+  .product-image {
+    transition: none;
+  }
+}
