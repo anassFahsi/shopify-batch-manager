@@ -8,7 +8,19 @@ import {ProductItem} from '~/components/ProductItem';
  * @type {Route.MetaFunction}
  */
 export const meta = ({data}) => {
-  return [{title: `Hydrogen | ${data?.collection.title ?? ''} Collection`}];
+  const collection = data?.collection;
+
+  return [
+    {
+      title: `${collection?.title ?? 'Kollektion'} | Anass Snowboard Shop`,
+    },
+    {
+      name: 'description',
+      content:
+        collection?.description ||
+        'Utforska vårt sortiment av snowboards och tillbehör.',
+    },
+  ];
 };
 
 /**
@@ -72,25 +84,44 @@ function loadDeferredData({context}) {
 }
 
 export default function Collection() {
-  /** @type {LoaderReturnData} */
   const {collection} = useLoaderData();
 
   return (
-    <div className="collection">
-      <h1>{collection.title}</h1>
-      <p className="collection-description">{collection.description}</p>
-      <PaginatedResourceSection
-        connection={collection.products}
-        resourcesClassName="products-grid"
-      >
-        {({node: product, index}) => (
-          <ProductItem
-            key={product.id}
-            product={product}
-            loading={index < 8 ? 'eager' : undefined}
-          />
+    <div className="collection collection-page">
+      <header className="collection-header">
+        <span className="collection-label">
+          ANASS SNOWBOARD SHOP
+        </span>
+
+        <h1>{collection.title}</h1>
+
+        {collection.description && (
+          <p className="collection-description">
+            {collection.description}
+          </p>
         )}
-      </PaginatedResourceSection>
+      </header>
+
+      <section
+        className="collection-products"
+        aria-label={`Produkter i ${collection.title}`}
+      >
+        <h2>Utforska produkter</h2>
+
+        <PaginatedResourceSection
+          connection={collection.products}
+          resourcesClassName="products-grid catalog-grid"
+        >
+          {({node: product, index}) => (
+            <ProductItem
+              key={product.id}
+              product={product}
+              loading={index < 8 ? 'eager' : undefined}
+            />
+          )}
+        </PaginatedResourceSection>
+      </section>
+
       <Analytics.CollectionView
         data={{
           collection: {

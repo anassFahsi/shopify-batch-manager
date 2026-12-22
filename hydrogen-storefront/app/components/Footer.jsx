@@ -5,18 +5,68 @@ import {Await, NavLink} from 'react-router';
  * @param {FooterProps}
  */
 export function Footer({footer: footerPromise, header, publicStoreDomain}) {
+  const shopName = header?.shop?.name || 'Anass Snowboard Shop';
+
   return (
-    <Suspense>
+    <Suspense fallback={null}>
       <Await resolve={footerPromise}>
         {(footer) => (
           <footer className="footer">
-            {footer?.menu && header.shop.primaryDomain?.url && (
-              <FooterMenu
-                menu={footer.menu}
-                primaryDomainUrl={header.shop.primaryDomain.url}
-                publicStoreDomain={publicStoreDomain}
-              />
-            )}
+            <div className="footer-container">
+
+              {/* BUTIKSINFORMATION */}
+              <div className="footer-brand">
+                <h2>{shopName}</h2>
+
+                <p>
+                  Upptäck snowboards och utrustning för
+                  vinterns bästa äventyr.
+                </p>
+              </div>
+
+              {/* SNABBLÄNKAR */}
+              <div className="footer-section">
+                <h3>Utforska</h3>
+
+                <nav aria-label="Snabblänkar">
+                  <NavLink to="/">
+                    Startsida
+                  </NavLink>
+
+                  <NavLink to="/collections">
+                    Kollektioner
+                  </NavLink>
+
+                  <NavLink to="/search">
+                    Sök produkter
+                  </NavLink>
+                </nav>
+              </div>
+
+              {/* SHOPIFY-MENY */}
+              <div className="footer-section">
+                <h3>Information</h3>
+
+                <FooterMenu
+                  menu={footer?.menu}
+                  primaryDomainUrl={
+                    header?.shop?.primaryDomain?.url
+                  }
+                  publicStoreDomain={publicStoreDomain}
+                />
+              </div>
+            </div>
+
+            <div className="footer-bottom">
+              <p>
+                © {new Date().getFullYear()} {shopName}.
+                Alla rättigheter förbehållna.
+              </p>
+
+              <p>
+                Utvecklad av Anass Fahsi
+              </p>
+            </div>
           </footer>
         )}
       </Await>
@@ -27,34 +77,64 @@ export function Footer({footer: footerPromise, header, publicStoreDomain}) {
 /**
  * @param {{
  *   menu: FooterQuery['menu'];
- *   primaryDomainUrl: FooterProps['header']['shop']['primaryDomain']['url'];
+ *   primaryDomainUrl: string | undefined;
  *   publicStoreDomain: string;
  * }}
  */
 function FooterMenu({menu, primaryDomainUrl, publicStoreDomain}) {
+  const items = menu?.items?.length
+    ? menu.items
+    : FALLBACK_FOOTER_MENU.items;
+
   return (
-    <nav className="footer-menu" role="navigation">
-      {(menu || FALLBACK_FOOTER_MENU).items.map((item) => {
+    <nav className="footer-menu" aria-label="Information">
+      {items.map((item) => {
         if (!item.url) return null;
-        // if the url is internal, we strip the domain
-        const url =
-          item.url.includes('myshopify.com') ||
-          item.url.includes(publicStoreDomain) ||
-          item.url.includes(primaryDomainUrl)
-            ? new URL(item.url).pathname
-            : item.url;
-        const isExternal = !url.startsWith('/');
-        return isExternal ? (
-          <a href={url} key={item.id} rel="noopener noreferrer" target="_blank">
-            {item.title}
-          </a>
-        ) : (
+
+        let url = item.url;
+
+        const isStoreUrl =
+          url.includes('myshopify.com') ||
+          (publicStoreDomain && url.includes(publicStoreDomain)) ||
+          (primaryDomainUrl && url.includes(primaryDomainUrl));
+
+        if (isStoreUrl) {
+          try {
+            url = new URL(url).pathname;
+          } catch {
+            return null;
+          }
+        }
+
+        const isExternal =
+          url.startsWith('https://') ||
+          url.startsWith('http://');
+
+        if (isExternal) {
+          return (
+            <a
+              key={item.id}
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {item.title}
+            </a>
+          );
+        }
+
+        if (!url.startsWith('/')) return null;
+
+        return (
           <NavLink
-            end
             key={item.id}
-            prefetch="intent"
-            style={activeLinkStyle}
             to={url}
+            prefetch="intent"
+            className={({isActive}) =>
+              isActive
+                ? 'footer-link active'
+                : 'footer-link'
+            }
           >
             {item.title}
           </NavLink>
@@ -65,59 +145,29 @@ function FooterMenu({menu, primaryDomainUrl, publicStoreDomain}) {
 }
 
 const FALLBACK_FOOTER_MENU = {
-  id: 'gid://shopify/Menu/199655620664',
   items: [
     {
-      id: 'gid://shopify/MenuItem/461633060920',
-      resourceId: 'gid://shopify/ShopPolicy/23358046264',
-      tags: [],
-      title: 'Privacy Policy',
-      type: 'SHOP_POLICY',
+      id: 'privacy',
+      title: 'Integritetspolicy',
       url: '/policies/privacy-policy',
-      items: [],
     },
     {
-      id: 'gid://shopify/MenuItem/461633093688',
-      resourceId: 'gid://shopify/ShopPolicy/23358013496',
-      tags: [],
-      title: 'Refund Policy',
-      type: 'SHOP_POLICY',
+      id: 'refund',
+      title: 'Returpolicy',
       url: '/policies/refund-policy',
-      items: [],
     },
     {
-      id: 'gid://shopify/MenuItem/461633126456',
-      resourceId: 'gid://shopify/ShopPolicy/23358111800',
-      tags: [],
-      title: 'Shipping Policy',
-      type: 'SHOP_POLICY',
+      id: 'shipping',
+      title: 'Leveransvillkor',
       url: '/policies/shipping-policy',
-      items: [],
     },
     {
-      id: 'gid://shopify/MenuItem/461633159224',
-      resourceId: 'gid://shopify/ShopPolicy/23358079032',
-      tags: [],
-      title: 'Terms of Service',
-      type: 'SHOP_POLICY',
+      id: 'terms',
+      title: 'Köpvillkor',
       url: '/policies/terms-of-service',
-      items: [],
     },
   ],
 };
-
-/**
- * @param {{
- *   isActive: boolean;
- *   isPending: boolean;
- * }}
- */
-function activeLinkStyle({isActive, isPending}) {
-  return {
-    fontWeight: isActive ? 'bold' : undefined,
-    color: isPending ? 'grey' : 'white',
-  };
-}
 
 /**
  * @typedef {Object} FooterProps

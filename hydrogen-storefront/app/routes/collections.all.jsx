@@ -7,7 +7,13 @@ import {ProductItem} from '~/components/ProductItem';
  * @type {Route.MetaFunction}
  */
 export const meta = () => {
-  return [{title: `Hydrogen | Products`}];
+  return [
+    {title: 'Alla produkter | Anass Snowboard Shop'},
+    {
+      name: 'description',
+      content: 'Utforska vårt sortiment av snowboards och tillbehör.',
+    },
+  ];
 };
 
 /**
@@ -54,15 +60,26 @@ function loadDeferredData({context}) {
 }
 
 export default function Collection() {
-  /** @type {LoaderReturnData} */
   const {products} = useLoaderData();
 
   return (
-    <div className="collection">
-      <h1>Products</h1>
+    <div className="collection catalog-page">
+      <div className="catalog-header">
+        <span className="catalog-label">
+          ANASS SNOWBOARD SHOP
+        </span>
+
+        <h1>Alla produkter</h1>
+
+        <p>
+          Upptäck vårt sortiment av snowboards,
+          utrustning och tillbehör för vinterns äventyr.
+        </p>
+      </div>
+
       <PaginatedResourceSection
         connection={products}
-        resourcesClassName="products-grid"
+        resourcesClassName="products-grid catalog-grid"
       >
         {({node: product, index}) => (
           <ProductItem
@@ -75,7 +92,6 @@ export default function Collection() {
     </div>
   );
 }
-
 const COLLECTION_ITEM_FRAGMENT = `#graphql
   fragment MoneyCollectionItem on MoneyV2 {
     amount

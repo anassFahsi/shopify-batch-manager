@@ -16,12 +16,22 @@ import {redirectIfHandleIsLocalized} from '~/lib/redirect';
  * @type {Route.MetaFunction}
  */
 export const meta = ({data}) => {
+  const product = data?.product;
+
   return [
-    {title: `Hydrogen | ${data?.product.title ?? ''}`},
     {
-      rel: 'canonical',
-      href: `/products/${data?.product.handle}`,
+      title: `${product?.title ?? 'Produkt'} | Anass Snowboard Shop`,
     },
+    {
+      name: 'description',
+      content:
+        product?.seo?.description ||
+        product?.description ||
+        'Upptäck våra snowboardprodukter och tillbehör.',
+    },
+    ...(product?.handle
+      ? [{tagName: 'link', rel: 'canonical', href: `/products/${product.handle}`}]
+      : []),
   ];
 };
 
@@ -106,45 +116,60 @@ export default function Product() {
   const {title, descriptionHtml} = product;
 
   return (
-    <div className="product">
+  <div className="product">
+    <div className="product-image-container">
       <ProductImage image={selectedVariant?.image} />
-      <div className="product-main">
-        <h1>{title}</h1>
+    </div>
+
+    <div className="product-main">
+      <p className="product-category">
+        ANASS SNOWBOARD SHOP
+      </p>
+
+      <h1 className="product-heading">{title}</h1>
+
+      <div className="product-price-container">
         <ProductPrice
           price={selectedVariant?.price}
           compareAtPrice={selectedVariant?.compareAtPrice}
         />
-        <br />
+      </div>
+
+      <div className="product-form-container">
         <ProductForm
           productOptions={productOptions}
           selectedVariant={selectedVariant}
         />
-        <br />
-        <br />
-        <p>
-          <strong>Description</strong>
-        </p>
-        <br />
-        <div dangerouslySetInnerHTML={{__html: descriptionHtml}} />
-        <br />
       </div>
-      <Analytics.ProductView
-        data={{
-          products: [
-            {
-              id: product.id,
-              title: product.title,
-              price: selectedVariant?.price.amount || '0',
-              vendor: product.vendor,
-              variantId: selectedVariant?.id || '',
-              variantTitle: selectedVariant?.title || '',
-              quantity: 1,
-            },
-          ],
-        }}
-      />
+
+      <section className="product-description">
+        <h2>Produktbeskrivning</h2>
+
+        <div
+          dangerouslySetInnerHTML={{
+            __html: descriptionHtml,
+          }}
+        />
+      </section>
     </div>
-  );
+
+    <Analytics.ProductView
+      data={{
+        products: [
+          {
+            id: product.id,
+            title: product.title,
+            price: selectedVariant?.price.amount || '0',
+            vendor: product.vendor,
+            variantId: selectedVariant?.id || '',
+            variantTitle: selectedVariant?.title || '',
+            quantity: 1,
+          },
+        ],
+      }}
+    />
+  </div>
+ );
 }
 
 const PRODUCT_VARIANT_FRAGMENT = `#graphql

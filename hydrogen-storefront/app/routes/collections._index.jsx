@@ -22,7 +22,7 @@ export async function loader(args) {
  */
 async function loadCriticalData({context, request}) {
   const paginationVariables = getPaginationVariables(request, {
-    pageBy: 4,
+    pageBy: 8,
   });
 
   const [{collections}] = await Promise.all([
@@ -46,12 +46,24 @@ function loadDeferredData({context}) {
 }
 
 export default function Collections() {
-  /** @type {LoaderReturnData} */
   const {collections} = useLoaderData();
 
   return (
-    <div className="collections">
-      <h1>Collections</h1>
+    <div className="collections-page">
+      <div className="collections-header">
+        <span className="collections-label">
+          ANASS SNOWBOARD SHOP
+        </span>
+
+        <h1>Utforska våra kollektioner</h1>
+
+        <p>
+          Upptäck snowboards, tillbehör och
+          vinterns favoriter. Hitta utrustningen
+          för ditt nästa äventyr på snön.
+        </p>
+      </div>
+
       <PaginatedResourceSection
         connection={collections}
         resourcesClassName="collections-grid"
@@ -75,24 +87,47 @@ export default function Collections() {
  * }}
  */
 function CollectionItem({collection, index}) {
+  const image = collection.image;
+
   return (
-    <Link
-      className="collection-item"
-      key={collection.id}
-      to={`/collections/${collection.handle}`}
-      prefetch="intent"
-    >
-      {collection?.image && (
-        <Image
-          alt={collection.image.altText || collection.title}
-          aspectRatio="1/1"
-          data={collection.image}
-          loading={index < 3 ? 'eager' : undefined}
-          sizes="(min-width: 45em) 400px, 100vw"
-        />
-      )}
-      <h5>{collection.title}</h5>
-    </Link>
+    <article className="collection-card">
+      <Link
+        className="collection-card-link"
+        to={`/collections/${collection.handle}`}
+        prefetch="intent"
+      >
+        <div className="collection-image-container">
+          {image ? (
+            <Image
+              alt={image.altText || collection.title}
+              aspectRatio="16/10"
+              data={image}
+              loading={index < 3 ? 'eager' : 'lazy'}
+              sizes="(min-width: 900px) 33vw, (min-width: 600px) 50vw, 100vw"
+              className="collection-image"
+            />
+          ) : (
+            <div className="collection-placeholder">
+              <span>{collection.title}</span>
+            </div>
+          )}
+        </div>
+
+        <div className="collection-info">
+          <h2>{collection.title}</h2>
+
+          {collection.description && (
+            <p className="collection-card-description">
+              {collection.description}
+            </p>
+          )}
+
+          <span className="collection-button">
+            Utforska kollektionen →
+          </span>
+        </div>
+      </Link>
+    </article>
   );
 }
 
@@ -101,6 +136,7 @@ const COLLECTIONS_QUERY = `#graphql
     id
     title
     handle
+    description
     image {
       id
       url

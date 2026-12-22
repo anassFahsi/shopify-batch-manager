@@ -54,10 +54,9 @@ export function HeaderMenu({
           end
           onClick={close}
           prefetch="intent"
-          style={activeLinkStyle}
           to="/"
         >
-          Home
+          Hem
         </NavLink>
       )}
       {(menu || FALLBACK_HEADER_MENU).items.map((item) => {
@@ -153,7 +152,7 @@ function CartBadge({count}) {
         });
       }}
     >
-      Varukorg <span aria-label={`(Antal varor: ${count})`}>{count}</span>
+      Varukorg <span className="cart-count" aria-label={`(Antal varor: ${count})`}>{count>0 && count}</span>
     </a>
   );
 }

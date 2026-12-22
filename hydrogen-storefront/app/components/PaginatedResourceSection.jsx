@@ -45,7 +45,7 @@ export function PaginatedResourceSection({
                 'Loading...'
               ) : (
                 <span>
-                  Load more <span aria-hidden="true">↓</span>
+                  Ladda mer <span aria-hidden="true">↓</span>
                 </span>
               )}
             </NextLink>

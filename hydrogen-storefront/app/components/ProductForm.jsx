@@ -8,6 +8,14 @@ import {useAside} from './Aside';
  *   selectedVariant: ProductFragment['selectedOrFirstAvailableVariant'];
  * }}
  */
+
+const optionTranslations = {
+  Size: 'Storlek',
+  Color: 'Färg',
+  Denomination: 'Valör',
+  Denominations: 'Valörer',
+};
+
 export function ProductForm({productOptions, selectedVariant}) {
   const navigate = useNavigate();
   const {open} = useAside();
@@ -19,7 +27,9 @@ export function ProductForm({productOptions, selectedVariant}) {
 
         return (
           <div className="product-options" key={option.name}>
-            <h5>{option.name}</h5>
+            <h5 className="product-option-title">
+               {optionTranslations[option.name] || option.name}
+            </h5>
             <div className="product-options-grid">
               {option.optionValues.map((value) => {
                 const {
@@ -110,7 +120,7 @@ export function ProductForm({productOptions, selectedVariant}) {
             : []
         }
       >
-        {selectedVariant?.availableForSale ? 'Add to cart' : 'Sold out'}
+        {selectedVariant?.availableForSale? 'Lägg i varukorgen' : 'Slutsåld'}
       </AddToCartButton>
     </div>
   );
