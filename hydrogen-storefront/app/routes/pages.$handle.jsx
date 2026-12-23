@@ -66,19 +66,33 @@ function loadDeferredData({context}) {
 }
 
 export default function Page() {
-  /** @type {LoaderReturnData} */
   const {page} = useLoaderData();
 
   return (
-    <div className="page">
-      <header>
-        <h1> {page.title} </h1>
-      </header>
-      <main dangerouslySetInnerHTML={{__html: page.body}} />
+    <div className="content-page">
+      <div className="content-page-header">
+        <span className="content-page-label">
+          ANASS SNOWBOARD SHOP
+        </span>
+
+        <h1>{page.title}</h1>
+
+        <p>
+          Vi finns här för att hjälpa dig!
+        </p>
+      </div>
+
+      <div className="content-page-container">
+        <div
+          className="content-page-body"
+          dangerouslySetInnerHTML={{
+            __html: page.body,
+          }}
+        />
+      </div>
     </div>
   );
 }
-
 const PAGE_QUERY = `#graphql
   query Page(
     $language: LanguageCode,
