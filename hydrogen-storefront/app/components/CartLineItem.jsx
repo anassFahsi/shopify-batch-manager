@@ -53,7 +53,7 @@ export function CartLineItem({layout, line, childrenMap}) {
           </Link>
           <ProductPrice price={line?.cost?.totalAmount} />
           <ul>
-            {selectedOptions.map((option) => (
+            {selectedOptions.filter((option)=>option.value!=='Default Title').map((option) => (
               <li key={option.name}>
                 <small>
                   {option.name}: {option.value}
@@ -68,7 +68,7 @@ export function CartLineItem({layout, line, childrenMap}) {
       {lineItemChildren ? (
         <div>
           <p id={childrenLabelId} className="sr-only">
-            Line items with {product.title}
+            Produkter som hör till {product.title}
           </p>
           <ul aria-labelledby={childrenLabelId} className="cart-line-children">
             {lineItemChildren.map((childLine) => (
@@ -93,37 +93,53 @@ export function CartLineItem({layout, line, childrenMap}) {
  * @param {{line: CartLine}}
  */
 function CartLineQuantity({line}) {
-  if (!line || typeof line?.quantity === 'undefined') return null;
+  if (!line || typeof line.quantity === 'undefined') {
+    return null;
+  }
+
   const {id: lineId, quantity, isOptimistic} = line;
-  const prevQuantity = Number(Math.max(0, quantity - 1).toFixed(0));
-  const nextQuantity = Number((quantity + 1).toFixed(0));
+
+  const prevQuantity = Math.max(0, quantity - 1);
+  const nextQuantity = quantity + 1;
 
   return (
     <div className="cart-line-quantity">
-      <small>Quantity: {quantity} &nbsp;&nbsp;</small>
-      <CartLineUpdateButton lines={[{id: lineId, quantity: prevQuantity}]}>
-        <button
-          aria-label="Decrease quantity"
-          disabled={quantity <= 1 || !!isOptimistic}
-          name="decrease-quantity"
-          value={prevQuantity}
+      <span className="cart-quantity-label">
+        Antal: {quantity}
+      </span>
+
+      <div className="cart-quantity-controls">
+        <CartLineUpdateButton
+          lines={[{id: lineId, quantity: prevQuantity}]}
         >
-          <span>&#8722; </span>
-        </button>
-      </CartLineUpdateButton>
-      &nbsp;
-      <CartLineUpdateButton lines={[{id: lineId, quantity: nextQuantity}]}>
-        <button
-          aria-label="Increase quantity"
-          name="increase-quantity"
-          value={nextQuantity}
+          <button
+            className="cart-quantity-button"
+            type="submit"
+            aria-label="Minska antal"
+            disabled={quantity <= 1 || !!isOptimistic}
+          >
+            −
+          </button>
+        </CartLineUpdateButton>
+
+        <CartLineUpdateButton
+          lines={[{id: lineId, quantity: nextQuantity}]}
+        >
+          <button
+            className="cart-quantity-button"
+            type="submit"
+            aria-label="Öka antal"
+            disabled={!!isOptimistic}
+          >
+            +
+          </button>
+        </CartLineUpdateButton>
+
+        <CartLineRemoveButton
+          lineIds={[lineId]}
           disabled={!!isOptimistic}
-        >
-          <span>&#43;</span>
-        </button>
-      </CartLineUpdateButton>
-      &nbsp;
-      <CartLineRemoveButton lineIds={[lineId]} disabled={!!isOptimistic} />
+        />
+      </div>
     </div>
   );
 }
@@ -145,8 +161,12 @@ function CartLineRemoveButton({lineIds, disabled}) {
       action={CartForm.ACTIONS.LinesRemove}
       inputs={{lineIds}}
     >
-      <button disabled={disabled} type="submit">
-        Remove
+      <button
+        className="cart-remove-button"
+        disabled={disabled}
+        type="submit"
+      >
+        Ta bort
       </button>
     </CartForm>
   );

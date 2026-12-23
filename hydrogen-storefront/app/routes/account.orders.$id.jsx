@@ -84,9 +84,9 @@ export default function OrderRoute() {
         <table>
           <thead>
             <tr>
-              <th scope="col">Product</th>
-              <th scope="col">Price</th>
-              <th scope="col">Quantity</th>
+              <th scope="col">Produkt</th>
+              <th scope="col">Pris</th>
+              <th scope="col">Antal</th>
               <th scope="col">Total</th>
             </tr>
           </thead>
@@ -101,14 +101,14 @@ export default function OrderRoute() {
               discountPercentage) && (
               <tr>
                 <th scope="row" colSpan={3}>
-                  <p>Discounts</p>
+                  <p>Rabatter</p>
                 </th>
                 <th scope="row">
-                  <p>Discounts</p>
+                  <p>Rabatter</p>
                 </th>
                 <td>
                   {discountPercentage ? (
-                    <span>-{discountPercentage}% OFF</span>
+                    <span>-{discountPercentage}% rabatt</span>
                   ) : (
                     discountValue && <Money data={discountValue} />
                   )}
@@ -117,10 +117,10 @@ export default function OrderRoute() {
             )}
             <tr>
               <th scope="row" colSpan={3}>
-                <p>Subtotal</p>
+                <p>Delsumma</p>
               </th>
               <th scope="row">
-                <p>Subtotal</p>
+                <p>Delsumma</p>
               </th>
               <td>
                 <Money data={order.subtotal} />
@@ -128,10 +128,10 @@ export default function OrderRoute() {
             </tr>
             <tr>
               <th scope="row" colSpan={3}>
-                Tax
+                Moms
               </th>
               <th scope="row">
-                <p>Tax</p>
+                <p>Moms</p>
               </th>
               <td>
                 <Money data={order.totalTax} />
@@ -151,7 +151,7 @@ export default function OrderRoute() {
           </tfoot>
         </table>
         <div>
-          <h3>Shipping Address</h3>
+          <h3>Leveransadress</h3>
           {order?.shippingAddress ? (
             <address>
               <p>{order.shippingAddress.name}</p>
@@ -167,7 +167,7 @@ export default function OrderRoute() {
               )}
             </address>
           ) : (
-            <p>No shipping address defined</p>
+            <p>Ingen leveransadress angiven</p>
           )}
           <h3>Status</h3>
           <div>
@@ -178,7 +178,7 @@ export default function OrderRoute() {
       <br />
       <p>
         <a target="_blank" href={order.statusPageUrl} rel="noreferrer">
-          View Order Status →
+          Se orderstatus →
         </a>
       </p>
     </div>

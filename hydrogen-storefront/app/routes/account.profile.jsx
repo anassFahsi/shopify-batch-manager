@@ -89,12 +89,12 @@ export default function AccountProfile() {
 
   return (
     <div className="account-profile">
-      <h2>My profile</h2>
+      <h2>Min profil</h2>
       <br />
       <Form method="PUT">
-        <legend>Personal information</legend>
+        <legend>Personlig information</legend>
         <fieldset>
-          <label htmlFor="firstName">First name</label>
+          <label htmlFor="firstName">Förnamn</label>
           <input
             id="firstName"
             name="firstName"
@@ -105,7 +105,7 @@ export default function AccountProfile() {
             defaultValue={customer.firstName ?? ''}
             minLength={2}
           />
-          <label htmlFor="lastName">Last name</label>
+          <label htmlFor="lastName">Efternamn</label>
           <input
             id="lastName"
             name="lastName"

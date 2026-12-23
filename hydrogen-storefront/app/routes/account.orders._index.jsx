@@ -96,18 +96,18 @@ function EmptyOrders({hasFilters = false}) {
     <div>
       {hasFilters ? (
         <>
-          <p>No orders found matching your search.</p>
+          <p>Inga beställningar matchade din sökning.</p>
           <br />
           <p>
-            <Link to="/account/orders">Clear filters →</Link>
+            <Link to="/account/orders">Rensa filter →</Link>
           </p>
         </>
       ) : (
         <>
-          <p>You haven&apos;t placed any orders yet.</p>
+          <p>Du har inte lagt några beställningar än.</p>
           <br />
           <p>
-            <Link to="/collections">Start Shopping →</Link>
+            <Link to="/collections">Börja handla →</Link>
           </p>
         </>
       )}
@@ -153,17 +153,17 @@ function OrderSearchForm({currentFilters}) {
       ref={formRef}
       onSubmit={handleSubmit}
       className="order-search-form"
-      aria-label="Search orders"
+      aria-label="Sök ordrar"
     >
       <fieldset className="order-search-fieldset">
-        <legend className="order-search-legend">Filter Orders</legend>
+        <legend className="order-search-legend">Filter Ordrar</legend>
 
         <div className="order-search-inputs">
           <input
             type="search"
             name={ORDER_FILTER_FIELDS.NAME}
             placeholder="Order #"
-            aria-label="Order number"
+            aria-label="Ordernummer"
             defaultValue={currentFilters.name || ''}
             className="order-search-input"
           />
@@ -171,7 +171,7 @@ function OrderSearchForm({currentFilters}) {
             type="search"
             name={ORDER_FILTER_FIELDS.CONFIRMATION_NUMBER}
             placeholder="Confirmation #"
-            aria-label="Confirmation number"
+            aria-label="Bekräftelsenummer"
             defaultValue={currentFilters.confirmationNumber || ''}
             className="order-search-input"
           />
@@ -190,7 +190,7 @@ function OrderSearchForm({currentFilters}) {
                 formRef.current?.reset();
               }}
             >
-              Clear
+              Rensa
             </button>
           )}
         </div>
@@ -212,12 +212,12 @@ function OrderItem({order}) {
         </Link>
         <p>{new Date(order.processedAt).toDateString()}</p>
         {order.confirmationNumber && (
-          <p>Confirmation: {order.confirmationNumber}</p>
+          <p>Bekräftelsenummer: {order.confirmationNumber}</p>
         )}
         <p>{order.financialStatus}</p>
         {fulfillmentStatus && <p>{fulfillmentStatus}</p>}
         <Money data={order.totalPrice} />
-        <Link to={`/account/orders/${btoa(order.id)}`}>View Order →</Link>
+        <Link to={`/account/orders/${btoa(order.id)}`}>Se Order →</Link>
       </fieldset>
       <br />
     </>

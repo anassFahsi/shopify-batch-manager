@@ -47,12 +47,12 @@ export function CartMain({layout, cart: originalCart}) {
   return (
     <section
       className={className}
-      aria-label={layout === 'page' ? 'Cart page' : 'Cart drawer'}
+      aria-label={layout === 'page' ? 'Varukorgssida' : 'Varukorgspanel'}
     >
       <CartEmpty hidden={linesCount} layout={layout} />
       <div className="cart-details">
         <p id="cart-lines" className="sr-only">
-          Line items
+          Produkter i varukorgen
         </p>
         <div>
           <ul aria-labelledby="cart-lines">
@@ -89,16 +89,27 @@ export function CartMain({layout, cart: originalCart}) {
  */
 function CartEmpty({hidden = false}) {
   const {close} = useAside();
+
   return (
-    <div hidden={hidden}>
-      <br />
+    <div className="cart-empty" hidden={hidden}>
+      <div className="cart-empty-icon" aria-hidden="true">
+        🛒
+      </div>
+
+      <h2>Din varukorg är tom</h2>
+
       <p>
-        Looks like you haven&rsquo;t added anything yet, let&rsquo;s get you
-        started!
+        Du har ännu inte lagt till några produkter.
+        Utforska vårt sortiment av snowboards och tillbehör!
       </p>
-      <br />
-      <Link to="/collections" onClick={close} prefetch="viewport">
-        Continue shopping →
+
+      <Link
+        className="cart-empty-button"
+        to="/collections"
+        onClick={close}
+        prefetch="viewport"
+      >
+        Fortsätt handla →
       </Link>
     </div>
   );

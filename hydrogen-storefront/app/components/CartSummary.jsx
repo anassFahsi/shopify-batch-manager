@@ -16,14 +16,17 @@ export function CartSummary({cart, layout}) {
 
   return (
     <div aria-labelledby={summaryId} className={className}>
-      <h4 id={summaryId}>Totals</h4>
+      <h2 id={summaryId} className="cart-summary-title">
+        Sammanfattning
+      </h2>
+
       <dl role="group" className="cart-subtotal">
-        <dt>Subtotal</dt>
+        <dt>Delsumma</dt>
         <dd>
-          {cart?.cost?.subtotalAmount?.amount ? (
-            <Money data={cart?.cost?.subtotalAmount} />
+          {cart?.cost?.subtotalAmount ? (
+            <Money data={cart.cost.subtotalAmount} />
           ) : (
-            '-'
+            '–'
           )}
         </dd>
       </dl>
@@ -49,15 +52,16 @@ function CartCheckoutActions({checkoutUrl}) {
   if (!checkoutUrl) return null;
 
   return (
-    <div>
-      <a href={checkoutUrl} target="_self">
-        <p>Continue to Checkout &rarr;</p>
+    <div className="cart-checkout">
+      <a
+        className="cart-checkout-button"
+        href={checkoutUrl}
+      >
+        Gå till kassan →
       </a>
-      <br />
     </div>
   );
 }
-
 /**
  * @param {{
  *   discountCodes?: CartApiQueryFragment['discountCodes'];
@@ -76,11 +80,11 @@ function CartDiscounts({
       ?.map(({code}) => code) || [];
 
   return (
-    <section aria-label="Discounts">
+    <section aria-label="Rabatter">
       {/* Have existing discount, display it with a remove option */}
       <dl hidden={!codes.length}>
         <div>
-          <dt id={discountsHeadingId}>Discounts</dt>
+          <dt id={discountsHeadingId}>Rabatter </dt>
           <UpdateDiscountForm>
             <div
               className="cart-discount"
@@ -89,8 +93,8 @@ function CartDiscounts({
             >
               <code>{codes?.join(', ')}</code>
               &nbsp;
-              <button type="submit" aria-label="Remove discount">
-                Remove
+              <button type="submit" aria-label="Ta bort rabatt">
+                Ta bort
               </button>
             </div>
           </UpdateDiscountForm>
@@ -99,19 +103,24 @@ function CartDiscounts({
 
       {/* Show an input to apply a discount */}
       <UpdateDiscountForm discountCodes={codes}>
-        <div>
+        <div className="cart-code-form">
           <label htmlFor={discountCodeInputId} className="sr-only">
-            Discount code
+            Rabattkod
           </label>
+
           <input
             id={discountCodeInputId}
             type="text"
             name="discountCode"
-            placeholder="Discount code"
+            placeholder="Ange rabattkod"
           />
-          &nbsp;
-          <button type="submit" aria-label="Apply discount code">
-            Apply
+
+          <button
+            className="cart-code-button"
+            type="submit"
+            aria-label="Använd rabattkod"
+          >
+            Använd
           </button>
         </div>
       </UpdateDiscountForm>
@@ -194,10 +203,10 @@ function CartGiftCard({giftCardCodes, giftCardHeadingId, giftCardInputId}) {
   };
 
   return (
-    <section aria-label="Gift cards">
+    <section aria-label="Presentkort">
       {giftCardCodes && giftCardCodes.length > 0 && (
         <dl>
-          <dt id={giftCardHeadingId}>Applied Gift Card(s)</dt>
+          <dt id={giftCardHeadingId}>Använda presentkort</dt>
           {giftCardCodes.map((giftCard) => (
             <dd key={giftCard.id} className="cart-discount">
               <RemoveGiftCardForm
@@ -222,24 +231,26 @@ function CartGiftCard({giftCardCodes, giftCardHeadingId, giftCardInputId}) {
       )}
 
       <AddGiftCardForm fetcherKey="gift-card-add">
-        <div>
+        <div className="cart-code-form">
           <label htmlFor={giftCardInputId} className="sr-only">
-            Gift card code
+            Presentkortskod
           </label>
+
           <input
             id={giftCardInputId}
             type="text"
             name="giftCardCode"
-            placeholder="Gift card code"
+            placeholder="Ange presentkortskod"
             ref={giftCardCodeInput}
           />
-          &nbsp;
+
           <button
+            className="cart-code-button"
             type="submit"
             disabled={giftCardAddFetcher.state !== 'idle'}
-            aria-label="Apply gift card code"
+            aria-label="Använd presentkortskod"
           >
-            Apply
+            Använd
           </button>
         </div>
       </AddGiftCardForm>
@@ -293,11 +304,12 @@ function RemoveGiftCardForm({
       &nbsp;
       <button
         type="submit"
-        aria-label={`Remove gift card ending in ${lastCharacters}`}
+        className="cart-remove-code"
+        aria-label={`Ta bort presentkort som slutar på ${lastCharacters}`}
         onClick={onRemoveClick}
         ref={buttonRef}
       >
-        Remove
+        Ta bort
       </button>
     </CartForm>
   );

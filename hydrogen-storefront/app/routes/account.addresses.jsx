@@ -255,18 +255,18 @@ export default function Addresses() {
 
   return (
     <div className="account-addresses">
-      <h2>Addresses</h2>
+      <h2>Adresser</h2>
       <br />
       <div>
         <div>
-          <legend>Create address</legend>
+          <legend>Skapa adress</legend>
           <NewAddressForm key={addresses.nodes.length} />
         </div>
         <br />
         <hr />
         <br />
         {!addresses.nodes.length ? (
-          <p>You have no addresses saved.</p>
+          <p>Du har ingen sparad adress.</p>
         ) : (
           <ExistingAddresses
             addresses={addresses}
@@ -320,7 +320,7 @@ function NewAddressForm() {
 function ExistingAddresses({addresses, defaultAddress}) {
   return (
     <div>
-      <legend>Existing addresses</legend>
+      <legend>Sparade adresser</legend>
       {addresses.nodes.map((address) => (
         <AddressForm
           key={address.id}
@@ -372,84 +372,84 @@ export function AddressForm({addressId, address, defaultAddress, children}) {
     <Form id={addressId}>
       <fieldset>
         <input type="hidden" name="addressId" defaultValue={addressId} />
-        <label htmlFor="firstName">First name*</label>
+        <label htmlFor="firstName">Förnamn*</label>
         <input
-          aria-label="First name"
+          aria-label="Förnamn"
           autoComplete="given-name"
           defaultValue={address?.firstName ?? ''}
           id="firstName"
           name="firstName"
-          placeholder="First name"
+          placeholder="Förnamn"
           required
           type="text"
         />
-        <label htmlFor="lastName">Last name*</label>
+        <label htmlFor="lastName">Efternamn*</label>
         <input
           aria-label="Last name"
           autoComplete="family-name"
           defaultValue={address?.lastName ?? ''}
           id="lastName"
           name="lastName"
-          placeholder="Last name"
+          placeholder="Efternamn"
           required
           type="text"
         />
-        <label htmlFor="company">Company</label>
+        <label htmlFor="company">Företag</label>
         <input
           aria-label="Company"
           autoComplete="organization"
           defaultValue={address?.company ?? ''}
           id="company"
           name="company"
-          placeholder="Company"
+          placeholder="Företag"
           type="text"
         />
-        <label htmlFor="address1">Address line*</label>
+        <label htmlFor="address1">Adressrad*</label>
         <input
-          aria-label="Address line 1"
+          aria-label="Adressrad 1"
           autoComplete="address-line1"
           defaultValue={address?.address1 ?? ''}
           id="address1"
           name="address1"
-          placeholder="Address line 1*"
+          placeholder="Adressrad 1*"
           required
           type="text"
         />
-        <label htmlFor="address2">Address line 2</label>
+        <label htmlFor="address2">Adressrad 2</label>
         <input
-          aria-label="Address line 2"
+          aria-label="Adressrad 2"
           autoComplete="address-line2"
           defaultValue={address?.address2 ?? ''}
           id="address2"
           name="address2"
-          placeholder="Address line 2"
+          placeholder="Adressrad 2"
           type="text"
         />
-        <label htmlFor="city">City*</label>
+        <label htmlFor="city">Stad*</label>
         <input
-          aria-label="City"
+          aria-label="Stad"
           autoComplete="address-level2"
           defaultValue={address?.city ?? ''}
           id="city"
           name="city"
-          placeholder="City"
+          placeholder="Stad"
           required
           type="text"
         />
-        <label htmlFor="zoneCode">State / Province*</label>
+        <label htmlFor="zoneCode">Stat / Region*</label>
         <input
           aria-label="State/Province"
           autoComplete="address-level1"
           defaultValue={address?.zoneCode ?? ''}
           id="zoneCode"
           name="zoneCode"
-          placeholder="State / Province"
+          placeholder="Stat / Region"
           required
           type="text"
         />
-        <label htmlFor="zip">Zip / Postal Code*</label>
+        <label htmlFor="zip">Postnummer*</label>
         <input
-          aria-label="Zip"
+          aria-label="Postnummer"
           autoComplete="postal-code"
           defaultValue={address?.zip ?? ''}
           id="zip"
@@ -458,21 +458,21 @@ export function AddressForm({addressId, address, defaultAddress, children}) {
           required
           type="text"
         />
-        <label htmlFor="territoryCode">Country Code*</label>
+        <label htmlFor="territoryCode">landskod*</label>
         <input
-          aria-label="Country code"
+          aria-label="landskod"
           autoComplete="country"
           defaultValue={address?.territoryCode ?? ''}
           id="territoryCode"
           name="territoryCode"
-          placeholder="Country"
+          placeholder="landskod"
           required
           type="text"
           maxLength={2}
         />
-        <label htmlFor="phoneNumber">Phone</label>
+        <label htmlFor="phoneNumber">Telefonnummer</label>
         <input
-          aria-label="Phone Number"
+          aria-label="Telefonnummer"
           autoComplete="tel"
           defaultValue={address?.phoneNumber ?? ''}
           id="phoneNumber"
@@ -488,7 +488,7 @@ export function AddressForm({addressId, address, defaultAddress, children}) {
             name="defaultAddress"
             type="checkbox"
           />
-          <label htmlFor="defaultAddress">Set as default address</label>
+          <label htmlFor="defaultAddress">Ange som standardadress</label>
         </div>
         {error ? (
           <p>
