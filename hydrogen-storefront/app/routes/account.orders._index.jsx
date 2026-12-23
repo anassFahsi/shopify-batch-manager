@@ -170,7 +170,7 @@ function OrderSearchForm({currentFilters}) {
           <input
             type="search"
             name={ORDER_FILTER_FIELDS.CONFIRMATION_NUMBER}
-            placeholder="Confirmation #"
+            placeholder="Bekräftelsenummer #"
             aria-label="Bekräftelsenummer"
             defaultValue={currentFilters.confirmationNumber || ''}
             className="order-search-input"
@@ -179,7 +179,7 @@ function OrderSearchForm({currentFilters}) {
 
         <div className="order-search-buttons">
           <button type="submit" disabled={isSearching}>
-            {isSearching ? 'Searching' : 'Search'}
+            {isSearching ? 'Söker' : 'Sök'}
           </button>
           {hasFilters && (
             <button

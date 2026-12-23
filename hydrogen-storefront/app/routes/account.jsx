@@ -42,9 +42,9 @@ export default function AccountLayout() {
 
   const heading = customer
     ? customer.firstName
-      ? `Welcome, ${customer.firstName}`
-      : `Welcome to your account.`
-    : 'Account Details';
+      ? `Välkmmen, ${customer.firstName}`
+      : `Välkommen till ditt konto.`
+    : 'Kontouppgifter';
 
   return (
     <div className="account">

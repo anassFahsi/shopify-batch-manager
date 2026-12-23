@@ -100,8 +100,8 @@ export default function AccountProfile() {
             name="firstName"
             type="text"
             autoComplete="given-name"
-            placeholder="First name"
-            aria-label="First name"
+            placeholder="Förnamn"
+            aria-label="Förnamn"
             defaultValue={customer.firstName ?? ''}
             minLength={2}
           />
@@ -111,8 +111,8 @@ export default function AccountProfile() {
             name="lastName"
             type="text"
             autoComplete="family-name"
-            placeholder="Last name"
-            aria-label="Last name"
+            placeholder="Efternamn"
+            aria-label="Efternamn"
             defaultValue={customer.lastName ?? ''}
             minLength={2}
           />
@@ -127,7 +127,7 @@ export default function AccountProfile() {
           <br />
         )}
         <button type="submit" disabled={state !== 'idle'}>
-          {state !== 'idle' ? 'Updating' : 'Update'}
+          {state !== 'idle' ? 'Uppdaterar' : 'Uppdatera'}
         </button>
       </Form>
     </div>

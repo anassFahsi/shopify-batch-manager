@@ -266,7 +266,7 @@ export default function Addresses() {
         <hr />
         <br />
         {!addresses.nodes.length ? (
-          <p>Du har ingen sparad adress.</p>
+          <p>Du har inga sparade adresser.</p>
         ) : (
           <ExistingAddresses
             addresses={addresses}
@@ -306,7 +306,7 @@ function NewAddressForm() {
             formMethod="POST"
             type="submit"
           >
-            {stateForMethod('POST') !== 'idle' ? 'Creating' : 'Create'}
+            {stateForMethod('POST') !== 'idle' ? 'Skapar' : 'Skapa'}
           </button>
         </div>
       )}
