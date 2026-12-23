@@ -28,7 +28,7 @@ function SearchResultsArticles({term, articles}) {
 
   return (
     <div className="search-result">
-      <h2>Articles</h2>
+      <h2>Tips och guider</h2>
       <div>
         {articles?.nodes?.map((article) => {
           const articleUrl = urlWithTrackingParams({
@@ -61,7 +61,7 @@ function SearchResultsPages({term, pages}) {
 
   return (
     <div className="search-result">
-      <h2>Pages</h2>
+      <h2>Sidor</h2>
       <div>
         {pages?.nodes?.map((page) => {
           const pageUrl = urlWithTrackingParams({
@@ -93,8 +93,9 @@ function SearchResultsProducts({term, products}) {
   }
 
   return (
-    <div className="search-result">
-      <h2>Products</h2>
+    <section className="search-result search-products">
+      <h2>Produkter</h2>
+
       <Pagination connection={products}>
         {({nodes, isLoading, NextLink, PreviousLink}) => {
           const ItemsMarkup = nodes.map((product) => {
@@ -108,42 +109,62 @@ function SearchResultsProducts({term, products}) {
             const image = product?.selectedOrFirstAvailableVariant?.image;
 
             return (
-              <div className="search-results-item" key={product.id}>
-                <Link prefetch="intent" to={productUrl}>
+              <article
+                className="search-product-card"
+                key={product.id}
+              >
+                <Link
+                  className="search-product-link"
+                  prefetch="intent"
+                  to={productUrl}
+                >
                   {image && (
-                    <Image data={image} alt={product.title} width={50} />
+                    <Image
+                      className="search-product-image"
+                      data={image}
+                      alt={image.altText || product.title}
+                      width={100}
+                    />
                   )}
-                  <div>
-                    <p>{product.title}</p>
-                    <small>{price && <Money data={price} />}</small>
+
+                  <div className="search-product-info">
+                    <h3>{product.title}</h3>
+
+                    <p className="search-product-price">
+                      {price && <Money data={price} />}
+                    </p>
                   </div>
+
+                  <span className="search-product-arrow">
+                    →
+                  </span>
                 </Link>
-              </div>
+              </article>
             );
           });
 
           return (
             <div>
-              <div>
-                <PreviousLink>
-                  {isLoading ? 'Loading...' : <span>↑ Load previous</span>}
+              <div className="search-pagination">
+                <PreviousLink className="search-pagination-button">
+                  {isLoading ? 'Laddar...' : '↑ Visa föregående'}
                 </PreviousLink>
               </div>
-              <div>
+
+              <div className="search-products-list">
                 {ItemsMarkup}
-                <br />
               </div>
-              <div>
-                <NextLink>
-                  {isLoading ? 'Loading...' : <span>Load more ↓</span>}
+
+              <div className="search-pagination">
+                <NextLink className="search-pagination-button">
+                  {isLoading ? 'Laddar...' : 'Visa fler ↓'}
                 </NextLink>
               </div>
             </div>
           );
         }}
       </Pagination>
-      <br />
-    </div>
+    </section>
   );
 }
 

@@ -64,33 +64,41 @@ function CartAside({cart}) {
 function SearchAside() {
   const queriesDatalistId = useId();
   return (
-    <Aside type="search" heading="SEARCH">
+    <Aside type="search" heading="Sök produkter">
       <div className="predictive-search">
-        <br />
         <SearchFormPredictive>
           {({fetchResults, goToSearch, inputRef}) => (
-            <>
+            <div className="predictive-search-controls">
               <input
+                className="predictive-search-input"
                 name="q"
                 onChange={fetchResults}
                 onFocus={fetchResults}
-                placeholder="Sök"
+                placeholder="Sök efter snowboards och tillbehör..."
+                aria-label="Sök produkter"
                 ref={inputRef}
                 type="search"
                 list={queriesDatalistId}
               />
-              &nbsp;
-              <button onClick={goToSearch}>Sök</button>
-            </>
+
+              <button
+                className="predictive-search-button"
+                type="button"
+                onClick={goToSearch}
+              >
+                Sök
+              </button>
+            </div>
           )}
         </SearchFormPredictive>
+
 
         <SearchResultsPredictive>
           {({items, total, term, state, closeSearch}) => {
             const {articles, collections, pages, products, queries} = items;
 
             if (state === 'loading' && term.current) {
-              return <div>Loading...</div>;
+              return <div>Laddar...</div>;
             }
 
             if (!total) {
@@ -129,7 +137,7 @@ function SearchAside() {
                     to={`${SEARCH_ENDPOINT}?q=${term.current}`}
                   >
                     <p>
-                      View all results for <q>{term.current}</q>
+                      Se alla resultat för <q>{term.current}</q>
                       &nbsp; →
                     </p>
                   </Link>

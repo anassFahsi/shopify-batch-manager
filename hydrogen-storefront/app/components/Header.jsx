@@ -152,7 +152,7 @@ function CartBadge({count}) {
         });
       }}
     >
-      Varukorg <span className="cart-count" aria-label={`(Antal varor: ${count})`}>{count>0 && count}</span>
+      Varukorg <span aria-label={`(Antal varor: ${count})`}><span className='cart-count'>{count>0 && `(${count})`}</span></span>
     </a>
   );
 }

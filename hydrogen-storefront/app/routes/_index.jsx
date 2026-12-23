@@ -101,7 +101,7 @@ export default function Homepage() {
     <div className="home">
       {data.isShopLinked ? null : <MockShopNotice />}
       <HeroSection />
-      <FeaturedCollection collection={data.featuredCollection} />
+     <FeaturedCollection collection={data.featuredCollection}/>
       <RecommendedProducts products={data.recommendedProducts} />
     </div>
   );
@@ -112,6 +112,7 @@ export default function Homepage() {
  *   collection: FeaturedCollectionFragment;
  * }}
  */
+
 function FeaturedCollection({collection}) {
   if (!collection) return null;
   const image = collection?.image;

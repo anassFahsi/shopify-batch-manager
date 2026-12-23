@@ -448,7 +448,9 @@ button.reset:hover:not(:has(> *)) {
 * routes/collections._index.tsx
 * --------------------------------------------------
 */
-
+.cart-count{
+  color:#2563eb
+}
 
 .collection-item img {
   height: auto;
@@ -686,6 +688,7 @@ button.reset:hover:not(:has(> *)) {
   text-decoration: none;
   font-weight: 700;
   transition: background-color 0.2s ease;
+  max-width: 80%;
 }
 
 .hero-button:hover {
@@ -1574,5 +1577,379 @@ button.reset:hover:not(:has(> *)) {
 @media (prefers-reduced-motion: reduce) {
   .collection-card {
     transition: none;
+  }
+}
+
+/* PREDIKTIV SÖKNING */
+
+.predictive-search {
+  padding: 1.5rem;
+  color: #0f172a;
+}
+
+/* SÖKFÄLT OCH KNAPP */
+
+.predictive-search-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.predictive-search-input,
+.predictive-search-button {
+  height: 48px;
+  box-sizing: border-box;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.predictive-search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+}
+
+.predictive-search-input:focus {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.predictive-search-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1.5rem;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.predictive-search-button:hover {
+  background-color: #1d4ed8;
+}
+
+/* SÖKRESULTAT */
+
+.predictive-search .search-result {
+  margin-bottom: 1.5rem;
+}
+
+.predictive-search .search-result h2 {
+  color: #0f172a;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.predictive-search .search-results-item {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.predictive-search a {
+  color: #334155;
+  text-decoration: none;
+}
+
+.predictive-search a:hover {
+  color: #2563eb;
+}
+
+.predictive-search a:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+
+/* MOBIL */
+
+@media (max-width: 600px) {
+  .predictive-search {
+    padding: 1rem;
+  }
+
+  .predictive-search-controls {
+    flex-direction: column;
+  }
+
+  .predictive-search-button {
+    width: 100%;
+  }
+}
+
+/* SEARCH PAGE */
+
+.search-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  min-height: 60vh;
+}
+
+/* HEADER */
+
+.search-page-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.search-page-label {
+  display: block;
+  color: #2563eb;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  margin-bottom: 1rem;
+}
+
+.search-page-header h1 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  color: #0f172a;
+  margin-bottom: 1rem;
+}
+
+.search-page-header p {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #64748b;
+  line-height: 1.7;
+}
+
+/* SEARCH FORM */
+
+.search-page-content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.search-page-controls {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.search-page-input,
+.search-page-button {
+  height: 50px;
+  box-sizing: border-box;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.search-page-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+.search-page-input:focus {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.search-page-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 2rem;
+  border: none;
+  border-radius: 10px;
+  background-color: #2563eb;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.search-page-button:hover {
+  background-color: #1d4ed8;
+}
+
+/* RESULTS */
+
+.search-page-results {
+  margin-top: 2rem;
+}
+
+.search-page-results h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: #0f172a;
+}
+
+.search-results-count {
+  color: #64748b;
+  margin-bottom: 2rem;
+}
+
+.search-results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.search-page .search-result {
+  padding: 1.5rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.search-page .search-results-item {
+  padding: 1rem 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.search-page .search-results-item a {
+  color: #0f172a;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.search-page .search-results-item a:hover {
+  color: #2563eb;
+}
+
+.search-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #64748b;
+  background-color: #f8fafc;
+  border-radius: 12px;
+}
+
+.search-page-error {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .search-page {
+    padding: 2rem 1rem;
+  }
+
+  .search-page-controls {
+    flex-direction: column;
+  }
+
+  .search-page-button {
+    width: 100%;
+  }
+
+  .search-page-header p {
+    font-size: 0.95rem;
+  }
+
+  .search-page .search-result {
+    padding: 1rem;
+  }
+}
+
+/* PRODUKTER I SÖKRESULTAT */
+
+.search-products-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.search-product-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+}
+
+.search-product-card:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.search-product-link {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1rem;
+  color: #0f172a;
+  text-decoration: none;
+}
+
+.search-product-image {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.search-product-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.search-product-info h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: #0f172a;
+}
+
+.search-product-price {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+.search-product-arrow {
+  font-size: 1.5rem;
+  color: #2563eb;
+}
+
+/* PAGINERING */
+
+.search-pagination {
+  display: flex;
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+
+.search-pagination-button {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  background: #2563eb;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.search-pagination-button:hover {
+  background: #1d4ed8;
+  color: white;
+}
+
+@media (max-width: 600px) {
+  .search-product-link {
+    gap: 0.75rem;
+    padding: 0.75rem;
+  }
+
+  .search-product-image {
+    width: 70px;
+    height: 70px;
+  }
+
+  .search-product-info h3 {
+    font-size: 0.95rem;
   }
 }

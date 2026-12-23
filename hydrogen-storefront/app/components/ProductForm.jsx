@@ -14,6 +14,7 @@ const optionTranslations = {
   Color: 'Färg',
   Denomination: 'Valör',
   Denominations: 'Valörer',
+  Title:'Varianter'
 };
 
 export function ProductForm({productOptions, selectedVariant}) {

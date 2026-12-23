@@ -33,43 +33,101 @@ export async function loader({request, context}) {
  * Renders the /search route
  */
 export default function SearchPage() {
-  /** @type {LoaderReturnData} */
   const {type, term, result, error} = useLoaderData();
+
   if (type === 'predictive') return null;
 
   return (
-    <div className="search">
-      <h1>Sök</h1>
-      <SearchForm>
-        {({inputRef}) => (
-          <>
-            <input
-              defaultValue={term}
-              name="q"
-              placeholder="Sök…"
-              ref={inputRef}
-              type="search"
-            />
-            &nbsp;
-            <button type="submit">Sök</button>
-          </>
-        )}
-      </SearchForm>
-      {error && <p style={{color: 'red'}}>{error}</p>}
-      {!term || !result?.total ? (
-        <SearchResults.Empty />
-      ) : (
-        <SearchResults result={result} term={term}>
-          {({articles, pages, products, term}) => (
-            <div>
-              <SearchResults.Products products={products} term={term} />
-              <SearchResults.Pages pages={pages} term={term} />
-              <SearchResults.Articles articles={articles} term={term} />
+    <div className="search-page">
+      <div className="search-page-header">
+        <span className="search-page-label">
+          ANASS SNOWBOARD SHOP
+        </span>
+
+        <h1>Sök produkter</h1>
+
+        <p>
+          Letar du efter en snowboard eller tillbehör?
+          Sök bland våra produkter och hitta det du behöver.
+        </p>
+      </div>
+
+      <div className="search-page-content">
+        <SearchForm>
+          {({inputRef}) => (
+            <div className="search-page-controls">
+              <input
+                className="search-page-input"
+                defaultValue={term}
+                name="q"
+                placeholder="Sök efter produkter..."
+                aria-label="Sök produkter"
+                ref={inputRef}
+                type="search"
+              />
+
+              <button
+                className="search-page-button"
+                type="submit"
+              >
+                Sök
+              </button>
             </div>
           )}
-        </SearchResults>
-      )}
-      <Analytics.SearchView data={{searchTerm: term, searchResults: result}} />
+        </SearchForm>
+
+        {error && (
+          <p className="search-page-error" role="alert">
+            {error}
+          </p>
+        )}
+
+        <div className="search-page-results">
+          {!term || !result?.total ? (
+            <div className="search-empty">
+              <SearchResults.Empty />
+            </div>
+          ) : (
+            <>
+              <h2>
+                Sökresultat för "{term}"
+              </h2>
+
+              <p className="search-results-count">
+                {result.total} resultat hittades
+              </p>
+
+              <SearchResults result={result} term={term}>
+                {({articles, pages, products, term}) => (
+                  <div className="search-results-list">
+                    <SearchResults.Products
+                      products={products}
+                      term={term}
+                    />
+
+                    <SearchResults.Pages
+                      pages={pages}
+                      term={term}
+                    />
+
+                    <SearchResults.Articles
+                      articles={articles}
+                      term={term}
+                    />
+                  </div>
+                )}
+              </SearchResults>
+            </>
+          )}
+        </div>
+      </div>
+
+      <Analytics.SearchView
+        data={{
+          searchTerm: term,
+          searchResults: result,
+        }}
+      />
     </div>
   );
 }
