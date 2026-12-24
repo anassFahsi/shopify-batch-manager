@@ -177,7 +177,7 @@ Loggningen bidrar dessutom till spårbarhet och möjlighet att följa upp genomf
 - [x] Hydrogen storefront utvecklad
 - [x] API-integration implementerad
 - [x] Google Analytics implementerat via Google Tag Manager
-- [ ] Deployment
+- [x] Deployment
 
 ### Utökade krav (VG)
 

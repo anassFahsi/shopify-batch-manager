@@ -1,5 +1,8 @@
+import { preset } from '@shopify/hydrogen-codegen';
 import {hydrogenPreset} from '@shopify/hydrogen/react-router-preset';
+import { vercelPreset } from '@vercel/react-router/vite';
 
+export default {presets:[vercelPreset()]}
 /**
  * React Router 7.9.x Configuration for Hydrogen
  *
